@@ -80,7 +80,7 @@ cat > "$EV/Desktop/okul-uygulamasi.desktop" <<'EOF'
 Type=Application
 Name=Okul paneli
 Comment=Grup 09 uygulamasının görsel ana sayfası
-Icon=firefox_firefox
+Icon=/snap/firefox/current/default256.png
 Exec=firefox --new-window http://localhost:8080/
 EOF
 cat > "$EV/Desktop/proje-kodu.desktop" <<'EOF'
