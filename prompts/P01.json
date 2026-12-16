@@ -1,0 +1,34 @@
+{
+  "istem_no": "P01",
+  "tarih": "2026-12-12",
+  "uye": "Ad Soyad (R2, R3)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "Tahtadaki proje tanımının fotoğrafı (Ubuntu Server, otomatik güncelleme, Docker, Docker içinde SQL bağlantılı C# programı, uzaktan erişim) ve 'hepsini yapman daha mantıklı gibi sanki'",
+  "rol": "Ubuntu Server, Bash, Docker ve ASP.NET Core konusunda deneyimli sistem yöneticisi ve yazılım geliştirici",
+  "hedef": "Ubuntu Server'a otomatik güncellemeyi ve Docker'ı kuran, Docker içinde SQL Server'a bağlanan bir C# uygulamasını çalıştıran ilk proje sürümü",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server, Windows 11 Pro ana makine",
+    "mevcut_dosyalar": [],
+    "kullanici": "Grup öğrencisi; komutların çoğunu asistanın yürütmesini istiyor"
+  },
+  "kisitlar": [
+    "Veritabanı ve uygulama ayrı kapsayıcılarda çalışmalı",
+    "Parolalar koda gömülmemeli",
+    "Betik root denetimi yapmalı ve set -euo pipefail kullanmalı",
+    "Kullanıcının sistem parolası asistan tarafından görülmemeli ya da yazılmamalı"
+  ],
+  "araclar": ["bash", "apt", "docker", "docker compose", "dotnet", "ssh"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Mimariyi (sanal makine, db ve api kapsayıcıları, portlar) ve dosya listesini çıkar"},
+    {"adim": 2, "tur": "uygula", "is": "kurulum.sh, docker-compose.yml, Dockerfile ve C# Web API'yi yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "Sanal makinede çalıştır; /api/saglik ve listeleme uç noktalarını curl ile dene"},
+    {"adim": 4, "tur": "duzelt", "is": "Hata varsa günlüğe bakıp nedenini açıkla ve düzelt"}
+  ],
+  "durma_olcutu": "docker compose ps iki kapsayıcıyı çalışır gösteriyor ve sağlık uç noktası 200 döndürüyor",
+  "cikti_bicimi": "Dosyaların tam metni ve kısa Türkçe açıklama",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "İlk sürüm .NET 8 ve tahtadaki kısa tanıma göre yazıldı. Yönerge okununca (P03) teslim paketi yeniden düzenlendi (P04-P06).",
+    "ilgili_dosya": "Önceki sürüm: proje/ klasörü (puanlanmayan ek uygulama)"
+  }
+}

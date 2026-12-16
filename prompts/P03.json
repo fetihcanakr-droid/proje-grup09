@@ -1,0 +1,33 @@
+{
+  "istem_no": "P03",
+  "tarih": "2026-12-16",
+  "uye": "Ad Soyad (R4)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "bu projeyi hocamız verdi ama linkteki hocanın yazdıklarına bir bak bakalım istediği şekilde mi yapmışız projeyi neler kalmış eksik kontrol et",
+  "rol": "Ders yönergelerini teknik teslimlerle karşılaştıran titiz bir proje denetçisi",
+  "hedef": "Ana Yönerge'deki G1-G7 gereksinimlerini ve teslim kurallarını mevcut projeyle madde madde karşılaştırıp eksik listesini çıkarmak",
+  "baglam": {
+    "isletim_sistemi": "Mevcut sanal makine: Ubuntu Server (Hyper-V, Default Switch)",
+    "mevcut_dosyalar": ["MBLP131_Proje_Ana_Yonerge.pdf", "proje/ (ilk sürüm)"],
+    "kullanici": "OLEARN'e kendisi giriş yapar; asistan sayfaları yalnızca okur"
+  },
+  "kisitlar": [
+    "OLEARN'de hiçbir şey gönderilmemeli, yüklenmemeli, değiştirilmemeli",
+    "Öğrenci parolası asistan tarafından girilmemeli",
+    "Her eksik, yönergedeki gereksinim kodu ve puanıyla birlikte yazılmalı"
+  ],
+  "araclar": ["tarayıcı (yalnızca okuma)", "ssh", "grep"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Yönergeyi, proje panolarını ve teslim şablonlarının açıklamalarını oku"},
+    {"adim": 2, "tur": "uygula", "is": "G1-G7 için gereksinim, istenen kanıt ve projedeki durumu tabloya dök"},
+    {"adim": 3, "tur": "dogrula", "is": "Durumları kodla ve sunucudaki çıktıyla (hostname, portlar, sürümler) doğrula"},
+    {"adim": 4, "tur": "duzelt", "is": "En çok puan kaybettiren eksiklerden başlayan bir düzeltme planı öner"}
+  ],
+  "durma_olcutu": "Her gereksinim için tamam / kısmen / eksik kararı ve kanıtı yazılmış",
+  "cikti_bicimi": "Türkçe tablo ve öncelikli eylem listesi",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "Eksikler bulundu: elle kurulum (G1), .NET 8 ve giriş isteyen uç noktalar (G4), init.sql yok (G5), 8080 yalnızca sunucu içinde ve NAT ağ (G6), istem kayıtları yok. Düzeltmeler P04-P06'da yapıldı.",
+    "ilgili_dosya": "README.md (gereksinim tablosu)"
+  }
+}

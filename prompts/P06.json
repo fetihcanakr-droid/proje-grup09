@@ -1,0 +1,37 @@
+{
+  "istem_no": "P06",
+  "tarih": "2026-12-16",
+  "uye": "Ad Soyad (R3, R4)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "Evet, başla (G1, G4 ve G6 eksiklerini kapatma önerisine onay)",
+  "rol": "ASP.NET Core ve SQL Server konusunda deneyimli yazılım geliştirici",
+  "hedef": ".NET 10 minimal API ile öğrenci-ders-not uygulaması; init.sql ile otomatik oluşan veritabanı; compose.yaml",
+  "baglam": {
+    "isletim_sistemi": "Docker Engine (compose), SQL Server 2022 kapsayıcısı",
+    "mevcut_dosyalar": ["Yönerge 4.5(c) compose.yaml iskeleti", "Yönerge 4.5(d) uç nokta tablosu"],
+    "kullanici": "Grup üyeleri her satırı açıklayabilmeli; kod kısa ve okunur olmalı"
+  },
+  "kisitlar": [
+    "Çok aşamalı Dockerfile: sdk:10.0 ile derle, aspnet:10.0 ile çalıştır",
+    "Uç noktalar: GET /saglik, /api/<tablo>, /api/<tablo>/{id}, /api/rapor",
+    "En az üç sorgu: SELECT, parametreli WHERE, JOIN + GROUP BY",
+    "Kullanıcıdan gelen değer dize birleştirmeyle SQL'e eklenmemeli",
+    "Bağlantı dizesi ortam değişkeninden (ConnectionStrings__Ana) okunmalı",
+    "En az iki ilişkili tablo, her birinde en az 10 satır; init.sql ikinci kez çalışınca veri çoğalmamalı",
+    "8080 portu tüm arayüzlerde yayımlanmalı; restart: unless-stopped"
+  ],
+  "araclar": ["dotnet", "docker compose", "sqlcmd", "curl"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Tablo şemasını (Ogrenciler, Dersler, Notlar) ve sorguları belirle"},
+    {"adim": 2, "tur": "uygula", "is": "Program.cs, OkulApp.csproj, Dockerfile, db/init.sql, compose.yaml ve scripts/test.sh'yi yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "docker compose up -d --build; test.sh ile bütün uç noktaları curl ile dene; init.sql'i ikinci kez çalıştır"},
+    {"adim": 4, "tur": "duzelt", "is": "Başarısız adımın günlüğünü oku, nedenini açıkla ve düzelt"}
+  ],
+  "durma_olcutu": "test.sh 'bütün testler geçti' der; init.sql ikinci çalıştırmada da 12 öğrenci, 10 ders, 36 not bildirir",
+  "cikti_bicimi": "Dosyaların tam metni, Türkçe açıklama satırlarıyla",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "İlk denemede init.sql'in son satırındaki PRINT içinde alt sorgu kullanıldığı için SQL Server hata verdi (Msg 1046); DECLARE + SELECT ile düzeltildi. SQL Server imajında docker-entrypoint-initdb.d olmadığı için init.sql'i çalıştıran ayrı 'db-init' kapsayıcısı eklendi. Uygulama 'sa' yerine yalnızca okuma yetkili 'okul_uygulama' kullanıcısıyla bağlanır.",
+    "ilgili_dosya": "app/Program.cs, app/Dockerfile, db/init.sql, compose.yaml, scripts/test.sh"
+  }
+}

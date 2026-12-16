@@ -1,0 +1,32 @@
+{
+  "istem_no": "P02",
+  "tarih": "2026-12-12",
+  "uye": "Ad Soyad (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "VirtualBox'ta Ubuntu kurucusunun 'Loading essential drivers' ekranında takılması sorunu",
+  "rol": "Windows sanallaştırma (Hyper-V, VirtualBox) konusunda deneyimli sistem yöneticisi",
+  "hedef": "Ubuntu Server kurucusunun takılma nedenini bulmak ve çalışan bir sanallaştırma ortamı kurmak",
+  "baglam": {
+    "isletim_sistemi": "Windows 11 Pro; Bellek bütünlüğü (HVCI) ve Credential Guard açık",
+    "mevcut_dosyalar": ["windows/1-vm-olustur.ps1 (VirtualBox)"],
+    "kullanici": "Yönetici izinlerini (UAC) kendisi onaylar"
+  },
+  "kisitlar": [
+    "Ana makinenin güvenlik ayarları (HVCI, Credential Guard) kapatılmamalı",
+    "Yönergedeki sanal makine boyutları korunmalı: 2 işlemci, 4 GB bellek, 25 GB disk"
+  ],
+  "araclar": ["powershell", "Hyper-V cmdlet'leri", "VBoxManage"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "VirtualBox günlüğünden hipervizör kipini (NEM) ve nedenini belirle"},
+    {"adim": 2, "tur": "uygula", "is": "Hyper-V ile Generation 2 sanal makine oluşturan PowerShell betiğini yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "Kurucu açılıyor mu, ağdan IP alıyor mu, SSH ile bağlanılıyor mu dene"},
+    {"adim": 4, "tur": "duzelt", "is": "Secure Boot şablonu ve önyükleme sırası sorunlarını düzelt"}
+  ],
+  "durma_olcutu": "Ubuntu Server kurulur ve ana makineden SSH ile bağlanılır",
+  "cikti_bicimi": "PowerShell betiği ve adım adım Türkçe açıklama",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "HVCI açıkken VirtualBox'ın NEM kipine düştüğü görüldü; Hyper-V'ye geçildi. Secure Boot şablonu MicrosoftUEFICertificateAuthority yapıldı.",
+    "ilgili_dosya": "hyperv/vm-olustur.ps1"
+  }
+}

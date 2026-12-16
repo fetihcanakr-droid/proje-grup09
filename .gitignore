@@ -1,0 +1,6 @@
+# Parolalar ve parola özeti içeren dosyalar depoya girmez
+.env
+autoinstall/seed.iso
+# Derleme çıktıları
+app/bin/
+app/obj/

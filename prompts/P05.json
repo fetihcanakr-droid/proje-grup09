@@ -1,0 +1,35 @@
+{
+  "istem_no": "P05",
+  "tarih": "2026-12-16",
+  "uye": "Ad Soyad (R2)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "Evet, başla (G1, G4 ve G6 eksiklerini kapatma önerisine onay)",
+  "rol": "Ubuntu Server 24.04 ve Bash konusunda deneyimli sistem yöneticisi",
+  "hedef": "Docker Engine'i resmi depodan kuran, uygulamayı derleyip başlatan, ikinci kez çalıştırıldığında hiçbir şeyi bozmayan kurulum.sh",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server 24.04 LTS, Hyper-V, köprü ağ",
+    "mevcut_dosyalar": ["Yönerge 4.5(b) kurulum.sh iskeleti", "compose.yaml"],
+    "kullanici": "cloud-init runcmd ile ilk açılışta root olarak çalışır"
+  },
+  "kisitlar": [
+    "set -euo pipefail ile uyumlu olmalı",
+    "Root denetimi yapmalı ve /var/log/proje-kurulum.log dosyasına günlük yazmalı",
+    "docker.io paketini kullanmamalı; docker-ce ve docker-compose-plugin resmi depodan",
+    "İkinci çalıştırmada hata vermemeli, .env parolalarını değiştirmemeli",
+    "İlk açılışta apt kilidi meşgul olabilir; beklemeli"
+  ],
+  "araclar": ["bash", "apt", "curl", "systemctl", "docker compose"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Adımları ve her birinin 'zaten yapılmış mı' denetimini listele"},
+    {"adim": 2, "tur": "uygula", "is": "paketleri_kur, docker_kur, parolalari_hazirla, uygulama_baslat, ozet_yaz fonksiyonlarını yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "bash -n ile sözdizimini, sonra sanal makinede iki kez çalıştırarak davranışı dene"},
+    {"adim": 4, "tur": "duzelt", "is": "Başarısızsa günlükten nedeni bul ve düzelt"}
+  ],
+  "durma_olcutu": "docker run hello-world çalışır; betik ikinci kez hatasız biter",
+  "cikti_bicimi": "Yalnızca Bash kodu ve kısa açıklama satırları",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "Depo tanımı .sources (deb822) biçiminde yazıldı. apt-get'e DPkg::Lock::Timeout=600 eklendi. Uygulama hazır olana kadar /saglik 5 dk boyunca beklenir.",
+    "ilgili_dosya": "scripts/kurulum.sh"
+  }
+}

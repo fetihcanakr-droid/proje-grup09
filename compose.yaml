@@ -1,0 +1,61 @@
+# =============================================================================
+#  compose.yaml: SQL Server veritabanı + C# uygulaması
+#  Parolalar .env dosyasından gelir (kurulum.sh rastgele üretir, git'e girmez).
+#
+#  db       SQL Server 2022, veri 'dbdata' biriminde kalıcı
+#  db-init  init.sql'i bir kez çalıştırıp çıkar (SQL Server imajında PostgreSQL'deki
+#           docker-entrypoint-initdb.d olmadığı için bu iş ayrı kapsayıcıyla yapılır)
+#  app      C# .NET 10 uygulaması, 8080 portu tüm arayüzlerde yayımlanır
+# =============================================================================
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: ${DB_PAROLA:?DB_PAROLA .env dosyasinda tanimli olmali}
+      MSSQL_MEMORY_LIMIT_MB: "2048"      # SQL Server sanal makinenin bütün belleğini almasın
+      TZ: Europe/Istanbul
+    volumes:
+      - dbdata:/var/opt/mssql            # veriler kapsayıcı silinse de kalır
+    restart: unless-stopped
+    # depends_on veritabanının sorguya HAZIR olduğunu garanti etmez; bu yüzden
+    # sağlık denetimi: SELECT 1 başarılı olunca 'healthy' olur
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest   # aynı imaj: içinde sqlcmd var, ek indirme yok
+    environment:
+      DB_PAROLA: ${DB_PAROLA}
+      UYG_PAROLA: ${UYG_PAROLA:?UYG_PAROLA .env dosyasinda tanimli olmali}
+    volumes:
+      - ./db/init.sql:/init/init.sql:ro
+    entrypoint:
+      - /bin/bash
+      - -c
+      - /opt/mssql-tools18/bin/sqlcmd -S db -U sa -P "$$DB_PAROLA" -C -b -v UYG_PAROLA="$$UYG_PAROLA" -i /init/init.sql
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"                        # işini bitirip çıkar
+
+  app:
+    build: ./app
+    environment:
+      # Bağlantı dizesi koda gömülmez; uygulama bu ortam değişkeninden okur
+      ConnectionStrings__Ana: "Server=db;Database=OkulDb;User Id=okul_uygulama;Password=${UYG_PAROLA};TrustServerCertificate=True"
+      TZ: Europe/Istanbul
+    ports:
+      - "8080:8080"                      # tüm arayüzler: aynı ağdaki başka bilgisayar erişebilir
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped              # sanal makine yeniden başlayınca kendiliğinden kalkar
+
+volumes:
+  dbdata:

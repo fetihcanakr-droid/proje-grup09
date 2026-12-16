@@ -1,0 +1,37 @@
+#cloud-config
+# =============================================================================
+#  user-data: Ubuntu Server 24.04 otomatik kurulum (autoinstall) yapılandırması
+#  Dil, klavye, kullanıcı, parola özeti, makine adı, SSH ve paketler el ile girilmez.
+#
+#  PAROLA_OZETI satırını elle doldurmayın: seed-iso-olustur.sh parolayı sorar,
+#  mkpasswd -m sha-512 ile özetini üretir ve seed ISO'ya yalnızca özeti yazar.
+#  Düz metin parola hiçbir dosyada bulunmaz.
+# =============================================================================
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8              # sistem mesajları İngilizce (hata aramak kolay)
+  keyboard: {layout: tr}           # Türkçe Q klavye
+  timezone: Europe/Istanbul
+  identity:
+    hostname: grup09-srv           # makine adı grup numarasını içerir
+    username: ogrenci
+    realname: Ogrenci
+    password: "PAROLA_OZETI"
+  ssh:
+    install-server: true
+    allow-pw: true
+    authorized-keys:               # yönetim bilgisayarının açık anahtarı (parolasız SSH)
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAnNOISfZrEpwPWNjm7lE0sTqBPQiNU4GD48cJV1UzUn ubuntu-proje
+  storage:
+    layout:
+      name: direct                 # bütün diski kullan (LVM'in yarım disk sınırı olmasın)
+  packages: [git, curl, ca-certificates]
+  updates: security                # kurulum sırasında güvenlik güncellemeleri
+  shutdown: reboot
+
+  user-data:                       # kurulu sistemin ilk açılışında cloud-init çalıştırır
+    runcmd:
+      # Proje dosyalarını GitHub'dan çek (ağ geç gelirse 5 kez dene)
+      - bash -c 'for i in 1 2 3 4 5; do git clone https://github.com/HESAP/proje-grup09.git /opt/proje && break; sleep 15; done'
+      # Docker'ı kur, uygulamayı derle ve başlat (günlük: /var/log/proje-kurulum.log)
+      - bash /opt/proje/scripts/kurulum.sh
