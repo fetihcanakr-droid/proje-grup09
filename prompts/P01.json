@@ -1,7 +1,7 @@
 {
   "istem_no": "P01",
   "tarih": "2026-12-12",
-  "uye": "Ad Soyad (R2, R3)",
+  "uye": "Fetih Can Akar (R1, istemi giren); ilgili rol alanı: R2 (Mehmet Akif Deniz), R3 (Celil Ada Balcıoğlu)",
   "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
   "kullanicinin_ozgun_istegi": "Tahtadaki proje tanımının fotoğrafı (Ubuntu Server, otomatik güncelleme, Docker, Docker içinde SQL bağlantılı C# programı, uzaktan erişim) ve 'hepsini yapman daha mantıklı gibi sanki'",
   "rol": "Ubuntu Server, Bash, Docker ve ASP.NET Core konusunda deneyimli sistem yöneticisi ve yazılım geliştirici",

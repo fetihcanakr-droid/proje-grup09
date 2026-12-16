@@ -1,7 +1,7 @@
 {
   "istem_no": "P02",
   "tarih": "2026-12-12",
-  "uye": "Ad Soyad (R1)",
+  "uye": "Fetih Can Akar (R1, istemi giren)",
   "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
   "kullanicinin_ozgun_istegi": "VirtualBox'ta Ubuntu kurucusunun 'Loading essential drivers' ekranında takılması sorunu",
   "rol": "Windows sanallaştırma (Hyper-V, VirtualBox) konusunda deneyimli sistem yöneticisi",

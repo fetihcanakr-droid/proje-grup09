@@ -1,7 +1,7 @@
 {
   "istem_no": "P05",
   "tarih": "2026-12-16",
-  "uye": "Ad Soyad (R2)",
+  "uye": "Fetih Can Akar (R1, istemi giren); ilgili rol alanı: R2 (Mehmet Akif Deniz)",
   "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
   "kullanicinin_ozgun_istegi": "Evet, başla (G1, G4 ve G6 eksiklerini kapatma önerisine onay)",
   "rol": "Ubuntu Server 24.04 ve Bash konusunda deneyimli sistem yöneticisi",
