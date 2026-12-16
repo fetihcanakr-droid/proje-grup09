@@ -32,6 +32,6 @@ autoinstall:
   user-data:                       # kurulu sistemin ilk açılışında cloud-init çalıştırır
     runcmd:
       # Proje dosyalarını GitHub'dan çek (ağ geç gelirse 5 kez dene)
-      - bash -c 'for i in 1 2 3 4 5; do git clone https://github.com/HESAP/proje-grup09.git /opt/proje && break; sleep 15; done'
+      - bash -c 'for i in 1 2 3 4 5; do git clone https://github.com/fetihcanakr-droid/proje-grup09.git /opt/proje && break; sleep 15; done'
       # Docker'ı kur, uygulamayı derle ve başlat (günlük: /var/log/proje-kurulum.log)
       - bash /opt/proje/scripts/kurulum.sh
