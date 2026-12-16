@@ -15,8 +15,9 @@ cd "$(dirname "$(readlink -f "$0")")"
 # Gerekli araçlar yoksa kur (root değilsek sudo ile)
 if ! command -v cloud-localds >/dev/null || ! command -v mkpasswd >/dev/null; then
   SUDO=""; [[ $EUID -eq 0 ]] || SUDO="sudo"
-  $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq cloud-image-utils whois >/dev/null
+  # noninteractive: tzdata gibi paketler saat dilimi sorusu sorup beklemesin
+  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get update -qq
+  $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cloud-image-utils whois >/dev/null
 fi
 
 # Parolayı iki kez sor (ekranda görünmez); yalnızca SHA-512 özeti kullanılır
