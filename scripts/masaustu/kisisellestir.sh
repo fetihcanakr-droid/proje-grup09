@@ -119,7 +119,11 @@ cat > ~/.vscode/argv.json <<'EOF'
 }
 EOF
 if command -v code >/dev/null; then
-  for e in ms-ceintl.vscode-language-pack-tr ms-dotnettools.csharp ms-azuretools.vscode-docker ms-mssql.mssql; do
+  # C# eklentisi KURULMAZ: makinede .NET SDK yok (uygulama Docker içinde derlenir), eklenti
+  # "NET SDK bulunamıyor" hatası verir. C# renklendirmesi VS Code'un kendisinde vardır.
+  code --uninstall-extension ms-dotnettools.csharp >/dev/null 2>&1 || true
+  code --uninstall-extension ms-dotnettools.vscode-dotnet-runtime >/dev/null 2>&1 || true
+  for e in ms-ceintl.vscode-language-pack-tr ms-azuretools.vscode-docker ms-mssql.mssql; do
     code --install-extension "$e" --force >/dev/null 2>&1 && echo "  VS Code eklentisi: $e" || echo "  !! kurulamadı: $e"
   done
 fi
