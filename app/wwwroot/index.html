@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okul Not Sistemi · Grup 09</title>
+<style>
+  :root {
+    --zemin: #f3f6f9; --kart: #ffffff; --cizgi: #e2e8ef; --yazi: #1b2733; --soluk: #5d6b7a;
+    --koyu: #0b2239; --vurgu: #0f766e; --vurgu-acik: #e6f3f2; --uyari: #b45309; --kirmizi: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Ubuntu, system-ui, sans-serif; background: var(--zemin); color: var(--yazi); }
+  header { background: var(--koyu); color: #fff; padding: 22px 32px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 24px; font-weight: 700; }
+  header .alt { color: #a9bccd; font-size: 14px; margin-top: 2px; }
+  .durum { margin-left: auto; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.08);
+           border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .nokta { width: 10px; height: 10px; border-radius: 50%; background: #94a3b8; }
+  .nokta.iyi { background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.25); }
+  .nokta.kotu { background: #f87171; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 32px 40px; }
+  .kpiler { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 22px; }
+  .kpi { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 16px 18px; }
+  .kpi .etiket { font-size: 13px; color: var(--soluk); }
+  .kpi .deger { font-size: 30px; font-weight: 700; color: var(--koyu); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .not { font-size: 12px; color: var(--soluk); margin-top: 2px; }
+  .izgara { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: start; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 18px 20px; }
+  .kart h2 { margin: 0 0 4px; font-size: 17px; color: var(--koyu); }
+  .kart .aciklama { margin: 0 0 14px; font-size: 13px; color: var(--soluk); }
+  code { font-family: "Cascadia Mono", "Ubuntu Mono", Consolas, monospace; font-size: 12px; background: #eef3f6; padding: 1px 5px; border-radius: 4px; }
+  /* çubuk grafik */
+  .grafik { position: relative; }
+  .satir { display: grid; grid-template-columns: 210px 1fr 54px; align-items: center; gap: 10px; height: 34px; cursor: default; border-radius: 6px; }
+  .satir:hover { background: #f5f8fa; }
+  .satir .ad { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .satir .ad b { color: var(--koyu); font-weight: 650; margin-right: 6px; }
+  .iz { position: relative; height: 16px; }
+  .cubuk { position: absolute; left: 0; top: 0; bottom: 0; background: var(--vurgu); border-radius: 0 4px 4px 0; transition: width .5s; }
+  .esik { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed #94a3b8; }
+  .satir .sayi { font-size: 13px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+  .eksen { display: grid; grid-template-columns: 210px 1fr 54px; gap: 10px; font-size: 11px; color: var(--soluk); margin-top: 6px; }
+  .eksen .olcek { position: relative; height: 14px; }
+  .eksen .olcek span { position: absolute; transform: translateX(-50%); }
+  .ipucu { position: fixed; pointer-events: none; background: var(--koyu); color: #fff; font-size: 13px; line-height: 1.5;
+           padding: 8px 12px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); opacity: 0; transition: opacity .1s; z-index: 10; }
+  /* tablo */
+  .suzgec { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .suzgec button { border: 1px solid var(--cizgi); background: #fff; color: var(--yazi); border-radius: 999px; padding: 5px 12px;
+                   font: inherit; font-size: 13px; cursor: pointer; }
+  .suzgec button.secili { background: var(--vurgu); border-color: var(--vurgu); color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 650; color: var(--soluk); font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+       padding: 8px 10px; border-bottom: 2px solid var(--cizgi); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--cizgi); }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f5f8fa; }
+  tbody tr.secili { background: var(--vurgu-acik); }
+  .sag { text-align: right; font-variant-numeric: tabular-nums; }
+  .rozet { display: inline-block; font-size: 12px; font-weight: 650; border-radius: 999px; padding: 1px 9px; }
+  .rozet.gecti { background: #dcfce7; color: #166534; }
+  .rozet.kaldi { background: #fee2e2; color: #991b1b; }
+  .detay { margin-top: 18px; border-top: 1px solid var(--cizgi); padding-top: 14px; }
+  .detay h3 { margin: 0 0 8px; font-size: 15px; color: var(--koyu); }
+  .bos { color: var(--soluk); font-size: 13px; padding: 10px 0; }
+  footer { max-width: 1280px; margin: 0 auto; padding: 0 32px 30px; font-size: 13px; color: var(--soluk); }
+  footer a { color: var(--vurgu); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  footer a:hover { text-decoration: underline; }
+  .hata { background: #fee2e2; color: #991b1b; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; display: none; }
+  @media (max-width: 980px) { .kpiler { grid-template-columns: repeat(2, 1fr); } .izgara { grid-template-columns: 1fr; }
+                              .satir, .eksen { grid-template-columns: 130px 1fr 48px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Okul Not Sistemi</h1>
+    <div class="alt">MBLP131 · Grup 09 · C# .NET 10 + SQL Server · <span id="adres"></span></div>
+  </div>
+  <div class="durum"><span class="nokta" id="nokta"></span><span id="durumYazi">Denetleniyor…</span></div>
+</header>
+
+<main>
+  <div class="hata" id="hata"></div>
+
+  <section class="kpiler">
+    <div class="kpi"><div class="etiket">Öğrenci</div><div class="deger" id="kOgrenci">–</div><div class="not">Ogrenciler tablosu</div></div>
+    <div class="kpi"><div class="etiket">Ders</div><div class="deger" id="kDers">–</div><div class="not">Dersler tablosu</div></div>
+    <div class="kpi"><div class="etiket">Not kaydı</div><div class="deger" id="kNot">–</div><div class="not">Notlar tablosu</div></div>
+    <div class="kpi"><div class="etiket">Genel ortalama</div><div class="deger" id="kOrt">–</div><div class="not">vize %40 + final %60</div></div>
+    <div class="kpi"><div class="etiket">Geçme oranı</div><div class="deger" id="kOran">–</div><div class="not">ortalama ≥ 50 geçer</div></div>
+  </section>
+
+  <div class="izgara">
+    <section class="kart">
+      <h2>Ders ortalamaları</h2>
+      <p class="aciklama">Kaynak: <code>GET /api/rapor</code> (JOIN + GROUP BY). Kesikli çizgi geçme sınırı (50). Ayrıntı için çubuğun üstüne gelin.</p>
+      <div class="grafik" id="grafik"></div>
+      <div class="eksen"><span></span><div class="olcek" id="olcek"></div><span></span></div>
+    </section>
+
+    <section class="kart">
+      <h2>Öğrenciler</h2>
+      <p class="aciklama">Kaynak: <code>GET /api/ogrenciler?bolum=…</code> (parametreli WHERE). Notlarını görmek için bir öğrenciye tıklayın.</p>
+      <div class="suzgec" id="suzgec"></div>
+      <table>
+        <thead><tr><th>Okul no</th><th>Ad soyad</th><th>Bölüm</th><th class="sag">Sınıf</th></tr></thead>
+        <tbody id="ogrenciler"></tbody>
+      </table>
+      <div class="detay" id="detay">
+        <div class="bos">Bir öğrenci seçin.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Ham veriler (JSON):
+  <a href="/saglik">/saglik</a><a href="/api/ogrenciler">/api/ogrenciler</a><a href="/api/ogrenciler/3">/api/ogrenciler/3</a>
+  <a href="/api/ogrenciler/3/notlar">/api/ogrenciler/3/notlar</a><a href="/api/dersler">/api/dersler</a><a href="/api/rapor">/api/rapor</a>
+  · Örnek veriler uydurmadır (DEMO).
+</footer>
+
+<div class="ipucu" id="ipucu"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const sayi = (x, b = 1) => Number(x).toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
+$('adres').textContent = location.host;
+
+async function getir(yol) {
+  const y = await fetch(yol, { headers: { Accept: 'application/json' } });
+  if (!y.ok) throw new Error(yol + ' → HTTP ' + y.status);
+  return y.json();
+}
+function hucre(tr, metin, sinif) { const td = document.createElement('td'); td.textContent = metin; if (sinif) td.className = sinif; tr.appendChild(td); return td; }
+function hataGoster(e) { $('hata').style.display = 'block'; $('hata').textContent = 'Veri alınamadı: ' + e.message; }
+
+async function saglik() {
+  try {
+    const s = await getir('/saglik');
+    const bagli = s.veritabani === 'bağlı';
+    $('nokta').className = 'nokta ' + (bagli ? 'iyi' : 'kotu');
+    $('durumYazi').textContent = (bagli ? 'Veritabanı bağlı · ' : 'Veritabanı bağlı değil · ') + s.zaman.slice(11);
+    $('kOgrenci').textContent = s.kayit_sayilari.ogrenci;
+    $('kDers').textContent = s.kayit_sayilari.ders;
+    $('kNot').textContent = s.kayit_sayilari.notlar;
+  } catch (e) { $('nokta').className = 'nokta kotu'; $('durumYazi').textContent = 'Bağlantı yok'; }
+}
+
+async function rapor() {
+  const r = await getir('/api/rapor');
+  const dolu = r.filter(d => d.OgrenciSayisi > 0);
+  const toplam = dolu.reduce((a, d) => a + d.OgrenciSayisi, 0);
+  const agirlikli = dolu.reduce((a, d) => a + d.Ortalama * d.OgrenciSayisi, 0) / (toplam || 1);
+  const gecen = dolu.reduce((a, d) => a + d.Gecen, 0);
+  $('kOrt').textContent = sayi(agirlikli);
+  $('kOran').textContent = '%' + Math.round(100 * gecen / (toplam || 1));
+
+  const g = $('grafik'); g.replaceChildren();
+  r.forEach(d => {
+    const satir = document.createElement('div'); satir.className = 'satir';
+    const ad = document.createElement('div'); ad.className = 'ad';
+    const kod = document.createElement('b'); kod.textContent = d.Kod; ad.append(kod, document.createTextNode(d.Ders));
+    const iz = document.createElement('div'); iz.className = 'iz';
+    const c = document.createElement('div'); c.className = 'cubuk'; c.style.width = '0%';
+    if (d.Ortalama != null && d.Ortalama < 50) c.style.background = '#b45309';
+    const esik = document.createElement('div'); esik.className = 'esik'; esik.style.left = '50%';
+    iz.append(c, esik);
+    const s = document.createElement('div'); s.className = 'sayi'; s.textContent = d.Ortalama == null ? '–' : sayi(d.Ortalama);
+    satir.append(ad, iz, s); g.appendChild(satir);
+    requestAnimationFrame(() => c.style.width = (d.Ortalama || 0) + '%');
+    satir.addEventListener('mousemove', e => {
+      const ip = $('ipucu');
+      ip.replaceChildren();
+      [[d.Kod + ' · ' + d.Ders, true], ['Öğretmen: ' + d.Ogretmen], ['Öğrenci: ' + d.OgrenciSayisi],
+       ['Ortalama: ' + (d.Ortalama == null ? '–' : sayi(d.Ortalama))], ['Geçen: ' + d.Gecen + ' · Kalan: ' + d.Kalan]]
+        .forEach(([t, kalin]) => { const div = document.createElement('div'); div.textContent = t; if (kalin) div.style.fontWeight = 700; ip.appendChild(div); });
+      ip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + 'px'; ip.style.top = (e.clientY + 14) + 'px'; ip.style.opacity = 1;
+    });
+    satir.addEventListener('mouseleave', () => $('ipucu').style.opacity = 0);
+  });
+  const o = $('olcek'); o.replaceChildren();
+  [0, 25, 50, 75, 100].forEach(v => { const sp = document.createElement('span'); sp.style.left = v + '%'; sp.textContent = v; o.appendChild(sp); });
+}
+
+let secilenBolum = '';
+async function ogrenciler() {
+  const liste = await getir('/api/ogrenciler' + (secilenBolum ? '?bolum=' + encodeURIComponent(secilenBolum) : ''));
+  const tb = $('ogrenciler'); tb.replaceChildren();
+  liste.forEach(o => {
+    const tr = document.createElement('tr');
+    hucre(tr, o.OkulNo); hucre(tr, o.Ad + ' ' + o.Soyad); hucre(tr, o.Bolum); hucre(tr, o.Sinif, 'sag');
+    tr.addEventListener('click', () => { tb.querySelectorAll('tr').forEach(x => x.classList.remove('secili')); tr.classList.add('secili'); notlar(o); });
+    tb.appendChild(tr);
+  });
+}
+
+async function suzgecKur() {
+  const tum = await getir('/api/ogrenciler');
+  const bolumler = [...new Set(tum.map(o => o.Bolum))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const s = $('suzgec'); s.replaceChildren();
+  ['', ...bolumler].forEach(b => {
+    const btn = document.createElement('button'); btn.textContent = b || 'Tümü';
+    if (b === secilenBolum) btn.className = 'secili';
+    btn.addEventListener('click', () => { secilenBolum = b; s.querySelectorAll('button').forEach(x => x.classList.toggle('secili', x === btn)); ogrenciler(); });
+    s.appendChild(btn);
+  });
+}
+
+async function notlar(o) {
+  const d = $('detay'); d.replaceChildren();
+  const h = document.createElement('h3'); h.textContent = o.Ad + ' ' + o.Soyad + ' · notlar'; d.appendChild(h);
+  const k = document.createElement('p'); k.className = 'aciklama';
+  k.append('Kaynak: '); const c = document.createElement('code'); c.textContent = 'GET /api/ogrenciler/' + o.Id + '/notlar'; k.append(c, ' (JOIN + WHERE)');
+  d.appendChild(k);
+  const n = await getir('/api/ogrenciler/' + o.Id + '/notlar');
+  if (!n.length) { const b = document.createElement('div'); b.className = 'bos'; b.textContent = 'Not kaydı yok.'; d.appendChild(b); return; }
+  const t = document.createElement('table');
+  t.innerHTML = '<thead><tr><th>Ders</th><th class="sag">Vize</th><th class="sag">Final</th><th class="sag">Ortalama</th><th>Durum</th></tr></thead>';
+  const tb = document.createElement('tbody');
+  n.forEach(x => {
+    const tr = document.createElement('tr'); tr.style.cursor = 'default';
+    hucre(tr, x.Kod + ' · ' + x.Ders); hucre(tr, x.Vize, 'sag'); hucre(tr, x.Final, 'sag'); hucre(tr, sayi(x.Ortalama), 'sag');
+    const td = hucre(tr, ''); const r = document.createElement('span');
+    r.className = 'rozet ' + (x.Ortalama >= 50 ? 'gecti' : 'kaldi'); r.textContent = x.Ortalama >= 50 ? 'Geçti' : 'Kaldı'; td.appendChild(r);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); d.appendChild(t);
+}
+
+(async () => {
+  try { await Promise.all([saglik(), rapor(), suzgecKur(), ogrenciler()]); }
+  catch (e) { hataGoster(e); }
+  setInterval(saglik, 15000);
+})();
+</script>
+</body>
+</html>

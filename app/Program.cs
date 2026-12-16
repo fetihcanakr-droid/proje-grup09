@@ -3,7 +3,8 @@
 //  Konu: öğrenci – ders – not (üç ilişkili tablo, db/init.sql oluşturur)
 //
 //  Uç noktalar
-//    GET /                         Uç nokta listesi
+//    GET /                         Tarayıcıda görsel panel (wwwroot/index.html), curl'de /api'ye yönlendirir
+//    GET /api                      Uç nokta listesi
 //    GET /saglik                   Uygulama ve veritabanı bağlantısının durumu
 //    GET /api/ogrenciler           Öğrenci listesi                  (SELECT)
 //    GET /api/ogrenciler?bolum=..  Bölüme göre filtre              (WHERE Bolum = @bolum)
@@ -65,7 +66,15 @@ async Task<List<Dictionary<string, object?>>> Sorgula(string sql, params SqlPara
 // -----------------------------------------------------------------------------
 // Uç noktalar
 // -----------------------------------------------------------------------------
-app.MapGet("/", () => Results.Ok(new
+// Ana sayfa: tarayıcı (Accept: text/html) görsel paneli alır (wwwroot/index.html);
+// curl gibi istemciler aynı adreste uç nokta listesini JSON olarak alır.
+string panelYolu = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "index.html");
+app.MapGet("/", (HttpRequest istek) =>
+    istek.Headers.Accept.ToString().Contains("text/html") && File.Exists(panelYolu)
+        ? Results.File(panelYolu, "text/html; charset=utf-8")
+        : Results.Redirect("/api"));
+
+app.MapGet("/api", () => Results.Ok(new
 {
     uygulama = "Okul uygulaması (C# .NET 10 + SQL Server)",
     sunucu = Environment.MachineName,
