@@ -36,7 +36,7 @@ disable-external=true
 idle-delay=uint32 1800
 
 [org/gnome/shell]
-favorite-apps=['firefox_firefox.desktop', 'code.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Nautilus.desktop']
+favorite-apps=['firefox_firefox.desktop', 'com.microsoft.VSCode.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Nautilus.desktop']
 EOF
 dconf update
 # Kullanıcının kendi ayarı varsa onu da düzelt (oturum dışından, dbus olmadan)

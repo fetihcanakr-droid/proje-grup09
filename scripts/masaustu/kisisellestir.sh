@@ -81,11 +81,11 @@ Type=Application
 Name=Proje (VS Code)
 Comment=Grup 09 projesinin kaynak kodunu VS Code'da açar
 Exec=code /opt/proje
-Icon=com.visualstudio.code
+Icon=vscode
 Terminal=false
 Categories=Development;
 EOF
-FAV="['code.desktop', 'firefox_firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'okul-kayit.desktop', 'proje-vscode.desktop']"
+FAV="['com.microsoft.VSCode.desktop','firefox_firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'okul-kayit.desktop', 'proje-vscode.desktop']"
 g org.gnome.shell favorite-apps "$FAV"
 
 echo "==> 4/5 Terminal ve VS Code"
