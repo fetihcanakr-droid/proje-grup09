@@ -60,7 +60,7 @@ Test: `bash scripts/test.sh` (sanal makinede) ya da `bash scripts/test.sh <VM_IP
 
 ## Güvenlik notları
 
-- Parolalar `.env` dosyasındadır (kurulum.sh rastgele üretir, `chmod 600`, git'e girmez). `user-data` içinde yalnızca SHA-512 özeti bulunur, o da yalnızca `seed.iso`'da (git'e girmez).
+- Parolalar `.env` dosyasındadır (kurulum.sh rastgele üretir; yalnızca root ve `docker` grubu okuyabilir, `chmod 640`; git'e girmez). `user-data` içinde yalnızca SHA-512 özeti bulunur, o da yalnızca `seed.iso`'da (git'e girmez).
 - Uygulama SQL Server'a `sa` ile değil, yalnızca okuma yetkili `okul_uygulama` kullanıcısıyla bağlanır.
 - Bütün SQL parametreleri `@id`, `@bolum` gibi parametrelerle verilir (SQL enjeksiyonuna kapalı).
 - Not: Docker'ın yayımladığı portlar `ufw` kurallarını atlar; bu yüzden 8080'i Docker açar, ufw kullanılmaz.

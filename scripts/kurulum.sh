@@ -77,16 +77,20 @@ parolalari_hazirla() {
       echo "DB_PAROLA=Sa$(openssl rand -hex 12)#1"
       echo "UYG_PAROLA=Uyg$(openssl rand -hex 12)#1"
     } > "$PROJE/.env"
-    echo ".env oluşturuldu (rastgele parolalar, yalnızca root okuyabilir)."
+    echo ".env oluşturuldu (rastgele parolalar)."
   fi
-  chmod 600 "$PROJE/.env"
+  # Yalnızca root ve docker grubu okuyabilir (docker grubu zaten root'a denk yetkilidir);
+  # böylece 'ogrenci' sudo'suz 'docker compose ps' çalıştırabilir
+  chown root:docker "$PROJE/.env"
+  chmod 640 "$PROJE/.env"
 }
 
 # -----------------------------------------------------------------------------
 uygulama_baslat() {
   adim "4/5 Uygulama derleniyor ve başlatılıyor (ilk seferde birkaç dakika sürer)"
   cd "$PROJE"
-  docker compose up -d --build         # zaten çalışıyorsa yalnızca değişeni yeniler
+  # zaten çalışıyorsa yalnızca değişeni yeniler; --quiet-pull: indirme ilerlemesi günlüğü doldurmasın
+  docker compose up -d --build --quiet-pull
   echo -n "Uygulamanın yanıt vermesi bekleniyor"
   for i in $(seq 1 60); do
     if curl -fs http://localhost:8080/saglik >/dev/null; then echo " hazır."; break; fi
