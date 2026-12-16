@@ -18,9 +18,11 @@ Boş bir sanal makineye **Ubuntu Server 24.04**'ü otomatik kuran, Docker Engine
 | `scripts/kurulum.sh` | Paketler + otomatik güncelleme, Docker (resmi depo), `.env`, `docker compose up`, özet. Günlük: `/var/log/proje-kurulum.log` |
 | `scripts/test.sh` | Bütün uç noktaları `curl` ile dener |
 | `app/` | `Program.cs`, `OkulApp.csproj`, çok aşamalı `Dockerfile` |
+| `app/wwwroot/index.html` | Görsel panel (tarayıcıda `/`): Panel, Öğrenciler, Dersler, Rapor, Sunucu sayfaları; veriler yalnızca API'den |
 | `db/init.sql` | 3 ilişkili tablo (Ogrenciler 12, Dersler 10, Notlar 36 satır) + salt okunur uygulama kullanıcısı |
 | `compose.yaml` | `db`, `db-init` (init.sql'i çalıştırıp çıkar), `app` (8080) |
-| `prompts/P01-P06.json` | Yapay zekâ istem kayıtları (ajan yapısında) |
+| `scripts/masaustu-kur.sh`, `masaustu-hizlandir.sh`, `masaustu/` | **İsteğe bağlı** Ubuntu masaüstü, VS Code, kişiselleştirme ve üst çubuk eklentisi (aşağıda) |
+| `prompts/P01-P12.json` | Yapay zekâ istem kayıtları (ajan yapısında) |
 
 ## Kurulum (Windows + Hyper-V)
 
@@ -36,6 +38,8 @@ Elle çalıştırma (ikinci kez de güvenli): `sudo bash /opt/proje/scripts/kuru
 
 | Uç nokta | Sorgu |
 |---|---|
+| `GET /` | Tarayıcıda görsel panel; `curl`'de `/api`'ye yönlendirir |
+| `GET /api` | Uç nokta listesi (JSON) |
 | `GET /saglik` | Uygulama + veritabanı bağlantısı |
 | `GET /api/ogrenciler` | `SELECT` listeleme |
 | `GET /api/ogrenciler?bolum=...` | `WHERE Bolum = @bolum` |
@@ -45,6 +49,18 @@ Elle çalıştırma (ikinci kez de güvenli): `sudo bash /opt/proje/scripts/kuru
 | `GET /api/rapor` | `JOIN` + `GROUP BY`: ders başına öğrenci sayısı, ortalama, geçen/kalan |
 
 Test: `bash scripts/test.sh` (sanal makinede) ya da `bash scripts/test.sh <VM_IP>` (başka bilgisayarda).
+
+## İsteğe bağlı: masaüstü (sunumda göstermek için)
+
+Yönerge masaüstü istemez; G1–G7 bunlar olmadan tamamdır. Sunumda sayfaları sanal makinenin kendi ekranında göstermek için sonradan eklendi. Masaüstü + SQL Server için sanal makineye **6 GB bellek, 4 işlemci** verin.
+
+1. `sudo bash /opt/proje/scripts/masaustu-kur.sh`: GNOME masaüstü (`ubuntu-desktop-minimal`) + Firefox; oturum açılınca panel açılır. Ardından `sudo reboot`.
+2. `sudo bash /opt/proje/scripts/masaustu-hizlandir.sh`: animasyon ve dosya dizinleme kapalı, VS Code (Microsoft'un resmî deposu), masaüstü kısayolları.
+3. `bash /opt/proje/scripts/masaustu/kisisellestir.sh` (sudo'suz): koyu mor tema, alt dock, koyu terminal, VS Code ayarları + eklentileri (Türkçe, C#, Docker, SQL Server) ve **Grup 09 Proje** üst çubuk eklentisi.
+
+**Grup 09 Proje eklentisi** (`scripts/masaustu/grup09-proje@okul/`): üst çubukta `Proje ●`. Nokta yeşilse uygulama çalışıyor; menüde kayıt sayıları, sunucunun **güncel IP adresi** ve tek tıkla Okul paneli, Proje kodu (VS Code), proje klasöründe terminal, testler (`test.sh`), kurulum günlüğü.
+
+Not: Masaüstüyle gelen NetworkManager sunucuya her açılışta yeni IP verebilir; güncel adres eklentide ve `ip -4 a` ile görülür.
 
 ## Gereksinimler ve kanıt komutları
 

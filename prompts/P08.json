@@ -1,0 +1,33 @@
+{
+  "istem_no": "P08",
+  "tarih": "2026-12-16",
+  "uye": "Fetih Can Akar (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "Sunum PDF'ini şimdi hazırlayayım mı? → Evet, hazırla",
+  "rol": "Teknik sunum hazırlayan, yönergeyi madde madde izleyen proje asistanı",
+  "hedef": "17 Aralık strateji sunumu için MBLP131_Grup09_Sunum.pdf (Sınav 1)",
+  "baglam": {
+    "isletim_sistemi": "Windows 11; PDF, Microsoft Edge ile HTML'den basılır",
+    "mevcut_dosyalar": ["MBLP131_Proje_Ana_Yonerge.pdf Bölüm 6", "proje-grup09 deposu", "16 Aralık deneme sonuçları"],
+    "kullanici": "8–10 dakika, bütün üyeler konuşur"
+  },
+  "kisitlar": [
+    "Yönergedeki altı başlık: roller ve iş bölümü, mimari çizim ve veritabanı gerekçesi, otomatik kurulum stratejisi, tablo taslağı ve üç sorgu, 7 Ocak'a kadar takvim + riskler + B planları, yapay zekâ kullanım planı",
+    "Her slaytta anlatacak üye yazılı olmalı",
+    "Ölçülmemiş sonuç yazılmamalı"
+  ],
+  "araclar": ["HTML/CSS", "Microsoft Edge --print-to-pdf"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Yönerge Bölüm 6 ve puan tablosundan slayt listesini çıkar"},
+    {"adim": 2, "tur": "uygula", "is": "13 slaytı yaz (mimari ve tablo çizimleri SVG)"},
+    {"adim": 3, "tur": "dogrula", "is": "PDF sayfa sayısını ve taşan metin olup olmadığını denetle"},
+    {"adim": 4, "tur": "duzelt", "is": "Taşan ya da yanlış bilgiyi düzelt"}
+  ],
+  "durma_olcutu": "13 sayfalık PDF; altı başlığın hepsi var; taşma yok",
+  "cikti_bicimi": "sunum/sunum.html ve sunum/MBLP131_Grup09_Sunum.pdf",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "Roller grubun önerilen dağılımıyla yazıldı (grupça onaylanacak). Masaüstü kurulduktan sonra sunucunun IP'si değiştiği için mimari slayttaki sabit IP 'DHCP ile (ör. 192.168.1.19)' olarak düzeltildi; sonradan eklenen işler için ek slayt kondu (P12).",
+    "ilgili_dosya": "sunum/MBLP131_Grup09_Sunum.pdf"
+  }
+}

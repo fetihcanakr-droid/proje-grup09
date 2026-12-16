@@ -1,0 +1,33 @@
+{
+  "istem_no": "P11",
+  "tarih": "2026-12-16",
+  "uye": "Fetih Can Akar (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "eski pc de ki yapılandırmayı burayada yapar mısın ubuntuda kişiselleştirmeleri ve sonrasında projeyi hemen açabileceğim bir eklenti",
+  "rol": "GNOME masaüstü ve GNOME Shell eklentisi geliştiricisi",
+  "hedef": "Önceki sanal makinedeki (ubuntu-proje) masaüstü ayarlarını yeni makineye taşımak; üst çubuğa projeyi tek tıkla açan bir eklenti yazmak",
+  "baglam": {
+    "isletim_sistemi": "grup09-srv, Ubuntu 24.04, GNOME Shell 46",
+    "mevcut_dosyalar": ["ubuntu-proje'deki dconf ayarları, masaustu-guzellestir.sh, .desktop kısayolları, VS Code ayarları"],
+    "kullanici": "sudo gerektirmemeli"
+  },
+  "kisitlar": [
+    "Yalnızca ogrenci kullanıcısının ayarları değişir",
+    "Eklenti uygulamanın durumunu ve güncel IP'yi göstermeli",
+    "İki sanal makine aynı anda belleğe sığmadığı için biri kapatılarak çalışılır"
+  ],
+  "araclar": ["gsettings", "dconf", "gnome-extensions", "code --install-extension", "GJS"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Eski makineyi açıp dconf dökümünü, betikleri ve kısayolları oku"},
+    {"adim": 2, "tur": "uygula", "is": "scripts/masaustu/kisisellestir.sh ve grup09-proje@okul eklentisini yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "Oturum açıp ekran görüntüsüyle tema, dock ve eklentiyi denetle"},
+    {"adim": 4, "tur": "duzelt", "is": "Eksik ya da yanlış görünen ögeyi düzelt"}
+  ],
+  "durma_olcutu": "Duvar kağıdı, tema, dock ve 'Proje ●' menüsü görünür; nokta uygulama çalışırken yeşildir",
+  "cikti_bicimi": "Bash betiği + GNOME Shell eklentisi (extension.js, metadata.json)",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "VS Code'un kısayol adı 24.04 deposunda code.desktop değil com.microsoft.VSCode.desktop olduğu için dock'ta görünmüyordu; düzeltildi. Proje kısayolunun simge adı (vscode) ve masaüstündeki Firefox simgesi düzeltildi.",
+    "ilgili_dosya": "scripts/masaustu/kisisellestir.sh, scripts/masaustu/grup09-proje@okul/"
+  }
+}

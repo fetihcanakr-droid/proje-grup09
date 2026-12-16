@@ -1,0 +1,35 @@
+{
+  "istem_no": "P07",
+  "tarih": "2026-12-16",
+  "uye": "Fetih Can Akar (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "github ve yeni sanal makine ile başla / açtım sayfayı sen yap her şeyi",
+  "rol": "Ubuntu autoinstall, Hyper-V ve Git konusunda deneyimli sistem yöneticisi",
+  "hedef": "Projeyi GitHub deposuna koymak; boş bir Hyper-V sanal makinesine Ubuntu Server 24.04'ü autoinstall ile kurup ilk açılışta depoyu çekerek kurulum.sh'yi kendiliğinden çalıştırmak (G1, G6, G7)",
+  "baglam": {
+    "isletim_sistemi": "Windows 11 + Hyper-V (VirtualBox bu bilgisayarda çalışmıyor), Ubuntu Server 24.04.5 ISO",
+    "mevcut_dosyalar": ["autoinstall/user-data", "autoinstall/meta-data", "autoinstall/seed-iso-olustur.sh", "hyperv/vm-olustur.ps1", "scripts/kurulum.sh"],
+    "kullanici": "Parolaları yalnızca grup üyesi yazar; yapay zekâ parola görmez ve yazmaz"
+  },
+  "kisitlar": [
+    "Makine adı grup09-srv, kullanıcı ogrenci",
+    "user-data içinde düz parola olmamalı, yalnızca SHA-512 özeti",
+    "Köprü ağ: sanal makine evdeki ağdan IP almalı",
+    "İnsan etkileşimi yalnızca 'Continue with autoinstall? yes' onayı",
+    "Depoya .env ve seed.iso girmemeli"
+  ],
+  "araclar": ["git", "cloud-localds", "mkpasswd", "PowerShell Hyper-V modülü", "ssh", "curl"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Depo, yükleme anahtarı, Harici anahtar (köprü ağ) ve seed ISO adımlarını sırala"},
+    {"adim": 2, "tur": "uygula", "is": "Depoyu oluştur ve gönder; seed.iso üret (parolayı üye yazar); vm-olustur.ps1 ile makineyi kur"},
+    {"adim": 3, "tur": "dogrula", "is": "SSH ile hostnamectl, kurulum günlüğü, test.sh; başka bilgisayardan curl; yeniden başlatma sonrası docker compose ps"},
+    {"adim": 4, "tur": "duzelt", "is": "Takılan ya da hata veren adımın nedenini bul ve düzelt"}
+  ],
+  "durma_olcutu": "Kurulum yalnızca 'yes' onayıyla biter; test.sh 9/9 geçer; yeniden başlatmadan sonra uygulama kendiliğinden açılır",
+  "cikti_bicimi": "Komutlar ve kısa Türkçe açıklamalar",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "seed-iso-olustur.sh ilk denemede tzdata paketinin saat dilimi sorusunda takıldı; apt komutlarına DEBIAN_FRONTEND=noninteractive eklendi. kurulum.sh'de .env yalnızca root'a açıktı ve 'docker compose ps' sudo'suz çalışmıyordu; .env sahibi root:docker, izni 640 yapıldı. İndirme ilerlemesi günlüğü doldurduğu için compose'a --quiet-pull eklendi. Sonuç: autoinstall + GitHub'dan klonlama + kurulum.sh kendiliğinden çalıştı, ikinci çalıştırma hiçbir şeyi bozmadı, yeniden başlatmada uygulama ~20 sn'de açıldı.",
+    "ilgili_dosya": "autoinstall/seed-iso-olustur.sh, scripts/kurulum.sh, README.md"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "istem_no": "P09",
+  "tarih": "2026-12-16",
+  "uye": "Fetih Can Akar (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "hayır ubuntu desktop kur içerikde direk sayfaları görelim / ubuntu yu hızlandır ve bence vsc kodu kurup sonrasında projeyi ekrana dönüştürelim",
+  "rol": "Ubuntu masaüstü ve Hyper-V başarımı konusunda deneyimli sistem yöneticisi",
+  "hedef": "Sunucuya İSTEĞE BAĞLI bir GNOME masaüstü eklemek; açılışta uygulamanın sayfalarını Firefox'ta göstermek; masaüstünü hızlandırmak; VS Code'u resmî depodan kurmak",
+  "baglam": {
+    "isletim_sistemi": "grup09-srv, Ubuntu Server 24.04.5, Hyper-V (ekran kartı yok)",
+    "mevcut_dosyalar": ["scripts/kurulum.sh", "compose.yaml"],
+    "kullanici": "sudo parolasını üye yazar"
+  },
+  "kisitlar": [
+    "Yönergenin istediği otomatik kurulum (G1–G7) bozulmamalı; masaüstü ayrı betikte olmalı",
+    "SQL Server'a en az 2 GB bellek kalmalı",
+    "VS Code yalnızca Microsoft'un resmî apt deposundan",
+    "Betikler set -euo pipefail, root denetimi ve /var/log günlüğüyle"
+  ],
+  "araclar": ["apt", "dconf", "systemctl", "Set-VMMemory", "Set-VMProcessor"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Bellek ihtiyacını hesapla (masaüstü + SQL Server) ve hızlandırma adımlarını seç"},
+    {"adim": 2, "tur": "uygula", "is": "masaustu-kur.sh ve masaustu-hizlandir.sh'yi yaz; belleği 6 GB, işlemciyi 4 yap"},
+    {"adim": 3, "tur": "dogrula", "is": "Giriş ekranı, Firefox'un kendiliğinden açılması, test.sh"},
+    {"adim": 4, "tur": "duzelt", "is": "Çıkan sorunları gider"}
+  ],
+  "durma_olcutu": "Giriş yapınca Firefox uygulamayı açar; test.sh 9/9 geçer; VS Code çalışır",
+  "cikti_bicimi": "Bash betikleri, Türkçe açıklamalı",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "Masaüstüyle gelen NetworkManager ağı devraldığı için sunucu her açılışta yeni IP aldı (.18 → .19 → .22); sunumdaki sabit IP kaldırıldı, adres üst çubuk eklentisinde gösteriliyor (P11). masaustu-kur.sh 'install -d' ile ~/.config'i root sahipliğinde oluşturmuştu; kullanıcı ayarları yazılamadı, sahiplik ogrenci'ye geri verildi. Kurulum sırasında SSH bağlantısı Wi-Fi kesintisinde koptu; ServerAliveInterval eklendi.",
+    "ilgili_dosya": "scripts/masaustu-kur.sh, scripts/masaustu-hizlandir.sh"
+  }
+}

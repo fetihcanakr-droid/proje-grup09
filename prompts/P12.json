@@ -1,0 +1,33 @@
+{
+  "istem_no": "P12",
+  "tarih": "2026-12-16",
+  "uye": "Fetih Can Akar (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "güncel yaptığımız son aşamalar da içerikte var mı → Evet, üçünü de yap",
+  "rol": "Proje belgelerini güncel tutan teknik yazar",
+  "hedef": "Son işleri istem kayıtlarına (P07–P11), README'ye ve sunuma eklemek",
+  "baglam": {
+    "isletim_sistemi": "—",
+    "mevcut_dosyalar": ["prompts/P01–P06.json", "README.md", "sunum/sunum.html"],
+    "kullanici": "Yönerge: beyan edilmeyen yapay zekâ kullanımı akademik dürüstlük ihlalidir"
+  },
+  "kisitlar": [
+    "kullanicinin_ozgun_istegi alanında üyenin gerçek sözleri",
+    "Sonuç alanında karşılaşılan hatalar da yazılmalı",
+    "Masaüstünün yönergede istenmediği sunumda açıkça belirtilmeli"
+  ],
+  "araclar": ["JSON", "Markdown", "HTML", "Microsoft Edge --print-to-pdf"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Belgelerde eksik kalan işleri listele"},
+    {"adim": 2, "tur": "uygula", "is": "P07–P12'yi, README bölümünü ve ek slaytı yaz"},
+    {"adim": 3, "tur": "dogrula", "is": "JSON dosyalarının geçerli olduğunu ve PDF'in 14 sayfa olduğunu denetle"},
+    {"adim": 4, "tur": "duzelt", "is": "Hatalıysa düzelt"}
+  ],
+  "durma_olcutu": "Bütün JSON'lar ayrıştırılır; README ve sunum son durumu anlatır",
+  "cikti_bicimi": "prompts/P07–P12.json, README.md, sunum PDF",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "—",
+    "ilgili_dosya": "prompts/, README.md, sunum/MBLP131_Grup09_Sunum.pdf"
+  }
+}
