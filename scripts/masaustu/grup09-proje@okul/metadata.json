@@ -1,0 +1,7 @@
+{
+  "uuid": "grup09-proje@okul",
+  "name": "Grup 09 Proje",
+  "description": "Üst çubukta uygulamanın durumunu ve ağ adresini gösterir; okul panelini, proje kodunu, terminali ve testleri tek tıkla açar.",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "version": 1
+}
