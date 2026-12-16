@@ -122,7 +122,7 @@ if command -v code >/dev/null; then
   # C# eklentisi KURULMAZ: makinede .NET SDK yok (uygulama Docker içinde derlenir), eklenti
   # "NET SDK bulunamıyor" hatası verir. C# renklendirmesi VS Code'un kendisinde vardır.
   code --uninstall-extension ms-dotnettools.csharp >/dev/null 2>&1 || true
-  code --uninstall-extension ms-dotnettools.vscode-dotnet-runtime >/dev/null 2>&1 || true
+  # mssql eklentisi ilk açılışta kendi SQL Tools Service'ini (taşınabilir sürüm) indirir; ek eklenti gerekmez
   for e in ms-ceintl.vscode-language-pack-tr ms-azuretools.vscode-docker ms-mssql.mssql; do
     code --install-extension "$e" --force >/dev/null 2>&1 && echo "  VS Code eklentisi: $e" || echo "  !! kurulamadı: $e"
   done
