@@ -18,6 +18,8 @@ services:
       TZ: Europe/Istanbul
     volumes:
       - dbdata:/var/opt/mssql            # veriler kapsayıcı silinse de kalır
+    ports:
+      - "127.0.0.1:1433:1433"            # YALNIZCA sanal makinenin içinden (VS Code mssql eklentisi); ağa kapalı
     restart: unless-stopped
     # depends_on veritabanının sorguya HAZIR olduğunu garanti etmez; bu yüzden
     # sağlık denetimi: SELECT 1 başarılı olunca 'healthy' olur
