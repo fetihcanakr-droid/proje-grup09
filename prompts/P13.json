@@ -1,0 +1,35 @@
+{
+  "istem_no": "P13",
+  "tarih": "2026-12-17",
+  "uye": "Fetih Can Akar (R1)",
+  "arac": "Claude Code (Anthropic), Claude masaüstü uygulaması; model: Claude Opus 5.5",
+  "kullanicinin_ozgun_istegi": "proje teslim dosyası gönderimi ne? → Evet, başla",
+  "rol": "Teslim raporunu şablona göre hazırlayan teknik yazar",
+  "hedef": "Sınav 2 için FR.OGR.052 şablonunu doldurup MBLP131_Grup09_Teslim.pdf dosyasını üretmek",
+  "baglam": {
+    "isletim_sistemi": "Ubuntu Server 24.04.5 (grup09-srv), Windows 11 + Hyper-V",
+    "mevcut_dosyalar": ["MBLP131_Proje_Teslim_Sablonu.docx", "autoinstall/", "scripts/kurulum.sh", "compose.yaml", "app/", "db/init.sql", "prompts/P01–P12.json"],
+    "kullanici": "Şablonun başlığı, logosu ve bölüm sırası değiştirilmez; ekran görüntülerinde komut isteminde grupNN-srv görünmeli"
+  },
+  "kisitlar": [
+    "Ekran görüntüleri gerçek sanal makineden alınmalı (Hyper-V konsol görüntüsü), elle çizilmemeli",
+    "sudo parolasını yalnızca üye girer; yapay zekâ parola görmez ve yazmaz",
+    "Betiklerin tam metni kesilmeden eklenmeli",
+    "Yapay zekâ kullanımı eksiksiz beyan edilmeli (bu istem dahil)"
+  ],
+  "araclar": ["Hyper-V WMI (GetVirtualSystemThumbnailImage)", "SSH", "gnome-terminal", "Python (docx XML)", "Microsoft Word (PDF dışa aktarma)", "Microsoft Edge (mimari çizimi)"],
+  "adimlar": [
+    {"adim": 1, "tur": "planla", "is": "Şablonun bölümlerini ve istenen 12 şekli çıkar"},
+    {"adim": 2, "tur": "uygula", "is": "Sanal makinede komutları çalıştırıp konsol görüntülerini al; mimari çizimini hazırla"},
+    {"adim": 3, "tur": "uygula", "is": "Şablonu doldur: grup bilgileri, bölüm metinleri, şekiller, istem tablosu, sorunlar, Ek A ve Ek B"},
+    {"adim": 4, "tur": "dogrula", "is": "PDF'i aç, her şeklin ve kod kutusunun yerinde olduğunu, gri yönlendirme yazılarının silindiğini denetle"},
+    {"adim": 5, "tur": "duzelt", "is": "Hatalıysa düzelt"}
+  ],
+  "durma_olcutu": "PDF açılıyor; 12 şekil, 7 dosyanın tam metni ve P01–P13 eklenmiş; imza alanları üyeler için boş",
+  "cikti_bicimi": "MBLP131_Grup09_Teslim.docx ve MBLP131_Grup09_Teslim.pdf",
+  "sonuc": {
+    "kullanildi": true,
+    "yapilan_degisiklikler": "P01–P06'daki 'Ad Soyad' yer tutucuları istemi giren üyenin adıyla düzeltildi. Kurulum anında ekran görüntüsü alınmadığı için G1 kanıtı olarak kurucunun kendi günlükleri kullanıldı.",
+    "ilgili_dosya": "MBLP131_Grup09_Teslim.pdf, prompts/P01–P06.json"
+  }
+}
